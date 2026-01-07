@@ -75,51 +75,26 @@ const Skills = () => {
     setIsVisible(true);
   }, []);
 
-  const SkillBar = ({ skill, delay }) => {
-    const [animatedLevel, setAnimatedLevel] = useState(0);
+ // ... داخل مكون Skills ...
 
-    useEffect(() => {
-      const timer = setTimeout(() => {
-        setAnimatedLevel(skill.level);
-      }, delay);
-      return () => clearTimeout(timer);
-    }, [skill.level, delay]);
+const SkillBar = ({ skill, delay }) => {
+  const [animatedLevel, setAnimatedLevel] = useState(0);
 
-    return (
-      <div className="mb-4 group">
-        <div className="flex justify-between items-center mb-2">
-          <div className="flex items-center gap-2">
-            <span className="text-lg">{skill.icon}</span>
-            <span
-              className={`font-semibold ${
-                isDark ? "text-gray-300" : "text-gray-700"
-              }`}
-            >
-              {skill.name}
-            </span>
-          </div>
-          <span
-            className={`text-sm font-medium ${
-              isDark ? "text-gray-400" : "text-gray-500"
-            }`}
-          >
-            {skill.level}%
-          </span>
-        </div>
-        <div
-          className={`w-full rounded-full h-2.5 overflow-hidden ${
-            isDark ? "bg-pink-900/30" : "bg-pink-200"
-          }`}
-        >
-          <div
-            className="h-2.5 bg-gradient-to-r from-pink-500 to-pink-600 rounded-full transition-all duration-1000 ease-out"
-            style={{ width: `${animatedLevel}%` }}
-          />
-        </div>
-      </div>
-    );
-  };  
+  useEffect(() => {
+    // هذا التايمر سيعمل مرة واحدة فقط عند ظهور المكون لأول مرة
+    const timer = setTimeout(() => {
+      setAnimatedLevel(skill.level);
+    }, delay);
+    return () => clearTimeout(timer);
+  }, []); // المصفوفة الفارغة تضمن عدم التكرار
 
+  return (
+    <div className="mb-4 group">
+       {/* ... باقي الـ JSX كما هو ... */}
+       <div style={{ width: `${animatedLevel}%` }} className="h-2.5 bg-gradient-to-r from-pink-500 to-pink-600 rounded-full transition-all duration-1000 ease-out" />
+    </div>
+  );
+};
     return (
     <div
       className={`${containerBg} min-h-screen transition-colors duration-300 px-4 sm:px-6 lg:px-8 py-16 md:py-24`}
