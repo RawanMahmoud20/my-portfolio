@@ -1,6 +1,11 @@
 import React, { useState } from "react";
 import { useTheme } from "../Context/Theme/ThemeContext";
 import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
+import cal from "../assets/cal.jpg";
+import brand from "../assets/BRAND.jpeg";
+import port from "../assets/port.png";
+import blog from "../assets/blogs.jpg";
+import help from "../assets/Help .jpeg";
 
 const Work = () => {
   const { theme } = useTheme();
@@ -19,7 +24,7 @@ const Work = () => {
     {
       title: "Next Calculator",
       desc: "Next Calculator — A modern, responsive calculator application built with React, Redux, and Next.js. The app provides real-time calculations, a clean user interface, and smooth state management for an optimal user experience.",
-      img: "./calculator.png",
+      img: cal,
       live: "https://calculator-with-next.vercel.app/",
       git: "https://github.com/RawanMahmoud20/CalculatorWithNextCalculator",
       tech: ["React", "Next.js", "Redux", "JavaScript", "HTML", "CSS"],
@@ -27,31 +32,32 @@ const Work = () => {
     {
       title: "BrandProject",
       desc: "BrandProject — A scalable React web application for brand management, featuring dynamic data rendering, CRUD operations, image upload, and efficient state management using Redux Toolkit, designed to deliver a clean and responsive user experience.",
-      img: "./quick.png",
+      img: brand,
       git: "https://github.com/RawanMahmoud20/React-Brand-Project",
       tech: ["React", "Node.js", "MongoDB", "Express"],
     },
-    
     {
-      title: "Todo App TS",
-      desc: "Todo App TS — A task management web application built with React and TypeScript. The app allows users to create, update, and delete tasks, mark them as completed, and manage their daily to-do lists with a clean and responsive interface.",
-      img: "./todo-ts.png", 
-      git: "https://github.com/RawanMahmoud20/TodoAPP-TS",
-      tech: ["React", "TypeScript", "JavaScript", "HTML", "CSS"],
+      title: "Blogify",
+      desc: "Blogify — A responsive blog web application built with React and TypeScript, allowing users to create, view, and manage blog posts with a clean and user-friendly interface.",
+      img: blog,
+      git: "https://github.com/RawanMahmoud20/BlogsTypeScriptWithReact",
+      live: "https://blogs-type-script-with-react.vercel.app/",
+      tech: ["React", "Node.js", "MongoDB", "TypeScript"],
     },
+    
     
      {
       title: "My Portfolio",
       desc: "My Portfolio — A personal website showcasing my skills, projects, and journey as a developer with smooth animations and dark/light mode.",
-      img: "./myport.png",
-      live: "https://my-portfolio-omega-tawny-21.vercel.app",
+      img: port,
+      live: "https://my-portfolio-gilt-one-46.vercel.app/",
       git: "https://github.com/Aadarsh-max/My-Portfolio",
       tech: ["React", "Framer Motion", "Tailwind", "Next.js"],
     },
     {
       title: "Help Hive",
       desc: "Help Hive — A full-stack web application built with the MERN stack (MongoDB, Express, React, Node.js) to manage tasks, donations, and volunteer activities efficiently. The app allows users to create, update, and track tasks, manage organizations, and support community-driven initiatives with a clean, responsive, and user-friendly interface.",
-      img: "./help-hive.png",
+      img: help,
       git: "https://github.com/RawanMahmoud20/ReactApp",
       tech: ["React", "Node.js", "Express", "MongoDB", "JavaScript", "HTML", "CSS", "Redux Toolkit"],
     },
@@ -63,11 +69,11 @@ const Work = () => {
       tech: ["React", "JavaScript", "HTML", "CSS"],
     },
     {
-      title: "Blogify",
-      desc: "Blogify — A responsive blog web application built with React and TypeScript, allowing users to create, view, and manage blog posts with a clean and user-friendly interface.",
-      img: "./url.png",
-      git: "https://github.com/RawanMahmoud20/BlogsTypeScriptWithReact",
-      tech: ["React", "Node.js", "MongoDB", "TypeScript"],
+      title: "Todo App TS",
+      desc: "Todo App TS — A task management web application built with React and TypeScript. The app allows users to create, update, and delete tasks, mark them as completed, and manage their daily to-do lists with a clean and responsive interface.",
+      img: "./todo-ts.png", 
+      git: "https://github.com/RawanMahmoud20/TodoAPP-TS",
+      tech: ["React", "TypeScript", "JavaScript", "HTML", "CSS"],
     },
    
   ];
@@ -111,22 +117,25 @@ const Work = () => {
                   : "hover:-translate-y-2"
               } ${cardBg} group relative`}
             >
-              <div className="relative h-56 overflow-hidden bg-gradient-to-b from-pink-500/10 to-transparent">
-                <img
-                  src={project.img}
-                  alt={project.title}
-                  className={`w-full h-full object-cover transition-transform duration-500 ${
-                    hoveredIndex === index ? "scale-110" : "scale-100"
-                  }`}
-                />
-                <div
-                  className={`absolute inset-0 transition-opacity duration-500 ${
-                    hoveredIndex === index
-                      ? "bg-black/40 opacity-100"
-                      : "bg-black/0 opacity-0"
-                  }`}
-                ></div>
-              </div>
+          {/* لا يظهر قسم الصورة إلا إذا كان هناك مسار للصورة */}
+        {project.img && project.img !== "./todo-ts.png" && project.img !== "./expenses.png" && (
+          <div className="relative h-56 overflow-hidden bg-gradient-to-b from-pink-500/10 to-transparent">
+            <img
+              src={project.img}
+              alt={project.title}
+              className={`w-full h-full object-cover transition-transform duration-500 ${
+                hoveredIndex === index ? "scale-110" : "scale-100"
+              }`}
+            />
+            <div
+              className={`absolute inset-0 transition-opacity duration-500 ${
+                hoveredIndex === index
+                  ? "bg-black/40 opacity-100"
+                  : "bg-black/0 opacity-0"
+              }`}
+            ></div>
+          </div>
+        )}
 
           <div className="p-6 flex flex-col justify-between min-h-[350px]">
                 <div>
@@ -157,36 +166,40 @@ const Work = () => {
                   ))}
                 </div>
 
-                <div className="flex gap-3 mt-4">
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-semibold transition-all duration-300 transform ${
-                      hoveredIndex === index ? "scale-105" : "scale-100"
-                    } ${
-                      isDark
-                        ? "bg-pink-600 hover:bg-pink-700 text-white shadow-lg hover:shadow-pink-600/50"
-                        : "bg-pink-600 hover:bg-pink-700 text-white shadow-lg hover:shadow-pink-600/30"
-                    }`}
-                  >
-                    <FaExternalLinkAlt className="text-sm" /> Live
-                  </a>
-                  <a
-                    href={project.git}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-semibold border-2 transition-all duration-300 transform ${
-                      hoveredIndex === index ? "scale-105" : "scale-100"
-                    } ${
-                      isDark
-                        ? "border-pink-400 text-pink-400 hover:bg-pink-950/50 hover:border-pink-300"
-                        : "border-pink-600 text-pink-600 hover:bg-pink-50 hover:border-pink-700"
-                    }`}
-                  >
-                    <FaGithub className="text-sm" /> GitHub
-                  </a>
-                </div>
+               <div className="flex gap-3 mt-4">
+          {/* هنا التعديل: لن يظهر الزر إلا إذا كان project.live موجوداً */}
+          {project.live && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-semibold transition-all duration-300 transform ${
+                hoveredIndex === index ? "scale-105" : "scale-100"
+              } ${
+                isDark
+                  ? "bg-pink-600 hover:bg-pink-700 text-white shadow-lg hover:shadow-pink-600/50"
+                  : "bg-pink-600 hover:bg-pink-700 text-white shadow-lg hover:shadow-pink-600/30"
+              }`}
+            >
+              <FaExternalLinkAlt className="text-sm" /> Live
+            </a>
+            )}
+
+        <a
+          href={project.git}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-semibold border-2 transition-all duration-300 transform ${
+            hoveredIndex === index ? "scale-105" : "scale-100"
+          } ${
+            isDark
+              ? "border-pink-400 text-pink-400 hover:bg-pink-950/50 hover:border-pink-300"
+              : "border-pink-600 text-pink-600 hover:bg-pink-50 hover:border-pink-700"
+          }`}
+        >
+              <FaGithub className="text-sm" /> GitHub
+      </a>
+    </div>
               </div>
             </div>
           ))}
